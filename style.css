@@ -1,0 +1,128 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background-color: #243447;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.summary {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.room-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.room {
+    padding: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.8;
+    border: 3px solid transparent;
+    transition: 0.2s;
+}
+
+.available {
+    background-color: #c8f7d2;
+}
+
+.occupied {
+    background-color: #ffcaca;
+    cursor: pointer;
+}
+
+.room.selected {
+    border: 3px solid #243447;
+    transform: translateY(-3px);
+}
+
+.room:hover {
+    filter: brightness(0.96);
+}
+
+.form-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    display: none;
+}
+
+.form-section.show {
+    display: block;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px;
+    background-color: #243447;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #405b78;
+}
+
+.checkout-button {
+    margin-top: 12px;
+    background-color: #b83232;
+}
+
+.checkout-button:hover {
+    background-color: #8f2424;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #243447;
+    color: white;
+}
