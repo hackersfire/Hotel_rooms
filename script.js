@@ -1,7 +1,7 @@
 
 console.log("Welcome to Hotel Rooms");
 
-
+// room array
 const rooms = [
     { id: 1, roomNo: 101, type: "Single", pricePerNight: 4500, beds: 1, occupied: false },
     { id: 2, roomNo: 102, type: "Double", pricePerNight: 7000, beds: 2, occupied: true, guestName: "John" },
@@ -11,7 +11,7 @@ const rooms = [
     { id: 6, roomNo: 302, type: "Family", pricePerNight: 11000, beds: 3, occupied: false }
 ];
 
-
+// connecting html elements to script : accessing the elements thru dom
 const roomContainer = document.querySelector("#room-container");
 const checkInForm = document.querySelector("#check-in-form");
 const checkInSection = document.querySelector("#check-in-section");
@@ -33,13 +33,13 @@ let selectedCard = null;
 
 
 function renderRooms() {
-    roomContainer.innerHTML = "";
+    roomContainer.innerHTML = ""; //clears whatever is the container
 
     rooms.forEach(function(room) {
 
-        const gridCard = document.createElement("div");
+        const gridCard = document.createElement("div"); //created a div (room card)
 
-        gridCard.classList.add("room");
+        gridCard.classList.add("room"); //gave the div a class
 
         gridCard.textContent = `
             Room No: ${room.roomNo}
@@ -50,7 +50,7 @@ function renderRooms() {
         `;
 
         if (room.occupied) {
-            gridCard.classList.add("occupied");
+            gridCard.classList.add("occupied"); //add css class
         } else {
             gridCard.classList.add("available");
         }
@@ -68,13 +68,13 @@ function renderRooms() {
 
                 
                 if (selectedCard !== null) {
-                    selectedCard.classList.remove("selected");
+                    selectedCard.classList.remove("selected"); //for highlighing purposes
                 }
 
-                selectedRoom = room;
-                selectedCard = gridCard;
+                selectedRoom = room; //stores the current room object
+                selectedCard = gridCard; //stores current room html card
 
-                gridCard.classList.add("selected");
+                gridCard.classList.add("selected"); //added a class
 
                
                 checkInSection.classList.add("show");
@@ -147,7 +147,7 @@ function updateSummary() {
         `Occupied: ${occupiedRooms} / ${rooms.length} rooms`;
 }
 
-// 6. Handle check-in form submission
+
 checkInForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
