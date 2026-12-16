@@ -55,6 +55,7 @@ h2 {
     line-height: 1.8;
     border: 3px solid transparent;
     transition: 0.2s;
+    white-space: pre-line;
 }
 
 .available {

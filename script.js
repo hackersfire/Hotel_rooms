@@ -1,87 +1,197 @@
-console.log("Welcome to hotel rooms")
+
+console.log("Welcome to Hotel Rooms");
+
+
 const rooms = [
-  { id: 1, roomNo: 101, type: "Single", pricePerNight: 4500, beds: 1, occupied: false },
-  { id: 2, roomNo: 102, type: "Double", pricePerNight: 7000, beds: 2, occupied: true },
-  { id: 3, roomNo: 201, type: "Suite", pricePerNight: 15000, beds: 2, occupied: false },
-  { id: 4, roomNo: 202, type: "Double", pricePerNight: 7000, beds: 2, occupied: false },
-  { id: 5, roomNo: 301, type: "Single", pricePerNight: 4500, beds: 1, occupied: true },
-  { id: 6, roomNo: 302, type: "Family", pricePerNight: 11000, beds: 3, occupied: false },
+    { id: 1, roomNo: 101, type: "Single", pricePerNight: 4500, beds: 1, occupied: false },
+    { id: 2, roomNo: 102, type: "Double", pricePerNight: 7000, beds: 2, occupied: true, guestName: "John" },
+    { id: 3, roomNo: 201, type: "Suite", pricePerNight: 15000, beds: 2, occupied: false },
+    { id: 4, roomNo: 202, type: "Double", pricePerNight: 7000, beds: 2, occupied: false },
+    { id: 5, roomNo: 301, type: "Single", pricePerNight: 4500, beds: 1, occupied: true, guestName: "Mary" },
+    { id: 6, roomNo: 302, type: "Family", pricePerNight: 11000, beds: 3, occupied: false }
 ];
 
-const roomContainer = document.querySelector('#room-container'); 
-console.log(roomContainer)
 
-let selectionRoom = null; // null because no one has yet to select a room
+const roomContainer = document.querySelector("#room-container");
+const checkInForm = document.querySelector("#check-in-form");
+const checkInSection = document.querySelector("#check-in-section");
+const selectedRoomMessage = document.querySelector("#selected-room-message");
+const guestNameInput = document.querySelector("#guest-name");
+const nightsInput = document.querySelector("#nights");
+
+const guestDetails = document.querySelector("#guest-details");
+const guestInfo = document.querySelector("#guest-info");
+
+const billSection = document.querySelector("#bill-section");
+const billDetails = document.querySelector("#bill-details");
+
+const roomSummary = document.querySelector("#room-summary");
+
+
+let selectedRoom = null;
 let selectedCard = null;
 
-const checkInForm = document.querySelector('#check-in-form');
 
+function renderRooms() {
+    roomContainer.innerHTML = "";
 
+    rooms.forEach(function(room) {
 
-function renderRooms(){
-    roomContainer.innerHTML='';
-    rooms.forEach(function(room){  
-        
-        const gridCard = document.createElement('div');
+        const gridCard = document.createElement("div");
 
+        gridCard.classList.add("room");
 
-        gridCard.classList.add('room');
-
-        gridCard.textContent=`
-            RoomNo: ${room.roomNo}
+        gridCard.textContent = `
+            Room No: ${room.roomNo}
             ${room.type} Room
-            Ksh.${room.pricePerNight} / Night
-            ${room.beds }  bed(s)
-            ${room.occupied? "occupied" : "available"}
+            Ksh. ${room.pricePerNight} / Night
+            ${room.beds} Bed(s)
+            ${room.occupied ? "Occupied" : "Available"}
+        `;
 
-            ` 
-            if(room.occupied===true){
-                gridCard.classList.add("occupied")
-            } 
-            else{
-                gridCard.classList.add("available")
-            }         
+        if (room.occupied) {
+            gridCard.classList.add("occupied");
+        } else {
+            gridCard.classList.add("available");
+        }
 
-            roomContainer.append(gridCard);
+        
+        if (selectedRoom === room) {
+            gridCard.classList.add("selected");
+            selectedCard = gridCard;
+        }
 
+        
+        gridCard.addEventListener("click", function() {
 
-            gridCard.addEventListener('click',function(){
+            if (room.occupied === false) {
 
-                if(room.occupied===false){
-                    if(selectedCard!==null){
-                        selectedCard.classList.remove('selected')
-                    }
-
-                    selectedRoom=room;
-                    selectedCard = gridCard;
-
-                    gridCard.classList.add('selected')
-                    
-                    console.log(selectedRoom);
-
-
-
-                } 
-                else{
-                    console.log('This room is already occupied')
+                
+                if (selectedCard !== null) {
+                    selectedCard.classList.remove("selected");
                 }
 
-                checkInForm.classList.add('show');
-            
-})
-            
-    
-    })
-    
+                selectedRoom = room;
+                selectedCard = gridCard;
+
+                gridCard.classList.add("selected");
+
+               
+                checkInSection.classList.add("show");
+
+                selectedRoomMessage.textContent =
+                    `You selected Room ${room.roomNo}`;
+
+                
+                guestDetails.classList.remove("show");
+                billSection.classList.remove("show");
+
+            } else {
+
+                
+                selectedRoom = room;
+                selectedCard = null;
+
+                checkInSection.classList.remove("show");
+                billSection.classList.remove("show");
+
+                guestDetails.classList.add("show");
+
+                guestInfo.innerHTML = "";
+
+                const guestName = document.createElement("p");
+                guestName.textContent =
+                    `Guest: ${room.guestName || "Guest information unavailable"}`;
+
+                const roomNumber = document.createElement("p");
+                roomNumber.textContent = `Room: ${room.roomNo}`;
+
+                const checkoutButton = document.createElement("button");
+                checkoutButton.textContent = "Check Out";
+                checkoutButton.classList.add("checkout-button");
+
+                guestInfo.append(guestName, roomNumber, checkoutButton);
+
+                
+                checkoutButton.addEventListener("click", function() {
+
+                    room.occupied = false;
+                    delete room.guestName;
+                    delete room.nights;
+
+                    selectedRoom = null;
+                    selectedCard = null;
+
+                    guestDetails.classList.remove("show");
+                    billSection.classList.remove("show");
+
+                    renderRooms();
+                });
+            }
+        });
+
+        roomContainer.append(gridCard);
+    });
+
+    updateSummary();
 }
+
+
+function updateSummary() {
+
+    const occupiedRooms = rooms.filter(function(room) {
+        return room.occupied === true;
+    }).length;
+
+    roomSummary.textContent =
+        `Occupied: ${occupiedRooms} / ${rooms.length} rooms`;
+}
+
+// 6. Handle check-in form submission
+checkInForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (selectedRoom === null) {
+        alert("Please select an available room first.");
+        return;
+    }
+
+    const guestName = guestNameInput.value.trim();
+    const nights = Number(nightsInput.value);
+
+    if (guestName === "" || !Number.isInteger(nights) || nights < 1) {
+        alert("Please enter a valid guest name and number of nights.");
+        return;
+    }
+
+    
+    selectedRoom.occupied = true;
+    selectedRoom.guestName = guestName;
+    selectedRoom.nights = nights;
+
+    
+    const totalBill = selectedRoom.pricePerNight * nights;
+
+   
+    billDetails.textContent =
+        `Guest: ${guestName} | Room: ${selectedRoom.roomNo} | ` +
+        `${nights} night(s) | Total: Ksh. ${totalBill.toLocaleString()}`;
+
+    billSection.classList.add("show");
+
+    
+    checkInForm.reset();
+
+    
+    selectedRoom = null;
+    selectedCard = null;
+
+    checkInSection.classList.remove("show");
+
+    
+    renderRooms();
+});
+
+
 renderRooms();
-
-
-
-
-
-
-
-
-
-
