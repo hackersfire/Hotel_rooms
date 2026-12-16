@@ -29,11 +29,6 @@ function renderRooms(){
             block.style.color="";
 
         });
-        
-
-
-
-        
         grid.appendChild(block);
 
     });
