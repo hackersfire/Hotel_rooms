@@ -1,0 +1,22 @@
+#heading{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-decoration: underline;
+    text-align: center;
+    
+}
+
+#rooms {
+    display: grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr)) ;
+    gap: 20px;
+    padding: 12px;
+}
+#rooms div{
+    background-color: rgb(255, 255, 255);
+    border-radius: 12px;
+    text-align: center;
+    padding: auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 0 0px 10px rgba(125, 125, 125, 0.25);
+    
+}
