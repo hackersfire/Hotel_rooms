@@ -17,8 +17,19 @@ function renderRooms(){
                          <p>Room type ${room.type}</p>
                           <p>Bed(s) ${room.beds}</p>
                            <p> Price : KES${room.pricePerNight}/night</p>
-                            ` 
-        block.className = room.occupied ? "block occupied" : "block available";
+                            ` ;
+
+        block.addEventListener("mouseenter",()=> {
+            block.style.backgroundColor= room.occupied ? "#c0392b" : "#2e9e5b"
+            block.style.color="white";
+
+        });
+        block.addEventListener("mouseleave", ()=> {
+            block.style.backgroundColor="";
+            block.style.color="";
+
+        });
+        
 
 
 
